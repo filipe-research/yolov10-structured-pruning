@@ -7,18 +7,16 @@ por **energia medida no Raspberry** e mAP, em vários níveis de poda:
    tabela de LATÊNCIA medida no dispositivo [1].
 2. **Proxy analítico** (classe Yang'17/ECSSG [2,3]) — mesmo alocador, custos
    ESTIMADOS por FLOPs, sem nenhuma medição na decisão.
-3. **EBP (proposta)** — budget em ENERGIA medida ("quero −X% de J/img"), com
-   custo fixo E0 e verificação de viabilidade.
+3. **EBP (proposta)** — budget em ENERGIA medida ("quero −X% de J/img").
 
 Tudo roda com `budgeted_pruning.py`; o que muda entre métodos são os flags.
 Executar sempre **da raiz do repositório**.
 
 ## Pré-requisitos (uma vez)
 
-- Baseline YOLOv10m treinado na base Oxford (receita corrigida: fine-tuning
-  de recuperação com 300 épocas nos podados — ver README).
+- Baseline YOLOv10m treinado na base Oxford .
 - `pip install -r requirements.txt` na GPU; no Pi, o ambiente usual de
-  medição + `torch`/`ultralytics`.
+  medição.
 - Valor da potência média do Pi usado no projeto (ex.: 3,5 W) e o J/imagem
   total do baseline YOLOv10m na tabela (ex.: Oxford: 19,69 J).
 
@@ -35,35 +33,33 @@ python3 profile_layers.py \
     --out profiles/profile_yolov10m_oxford.json
 ```
 
-Conferir no final: cobertura das convs (>60% do forward) e ausência de
-throttling (`vcgencmd get_throttled` → 0x0). Enviar o JSON para a GPU.
+Enviar o JSON para a GPU.
 
 ## ETAPA 2 — Poda + fine-tuning (NA GPU, por nível de poda)
 
-Níveis: EBP e proxy em X ∈ {20, 35, 50, 65}% ; HALP com budget de latência
-F ∈ {0.80, 0.65, 0.50, 0.35}. (Se algum alvo do EBP for rejeitado como
-inviável, o script explica — registre a mensagem, é resultado.)
+Níveis: EBP e proxy em X ∈ {10, 30, 50}% ; HALP com budget de latência
+F ∈ {0.10, 0.30, 0.50, 0.8}. 
 
 ```bash
 BEST=/caminho/yolov10m_oxford_best.pt
 DATA=$(pwd)/datasets/oxford/data.yaml
 PROF=profiles/profile_yolov10m_oxford.json
-FT="--data $DATA --ft-epochs 300 --label yolov10m --out results_energia --split test"
+FT="--data $DATA --ft-epochs 100 --label yolov10m --out results_energia --split test"
 
 # (1) HALP — baseline da literatura
-for F in 0.80 0.65 0.50 0.35; do
+for F in 0.80 0.5 0.3 0.1; do
   python budgeted_pruning.py --model $BEST --profile $PROF \
       --latency-budget $F $FT
 done
 
 # (2) Proxy analítico (classe ECSSG) — sem profile, sem medição na decisão
-for X in 0.20 0.35 0.50 0.65; do
+for X in 0.10 0.3 0.50; do
   python budgeted_pruning.py --model $BEST --cost-source analytical \
       --target-energy-reduction $X $FT
 done
 
 # (3) EBP (proposta) — budget em energia medida, com E0
-for X in 0.20 0.35 0.50 0.65; do
+for X in 0.10 0.3 0.50; do
   python budgeted_pruning.py --model $BEST --profile $PROF \
       --target-energy-reduction $X --total-joules 19.69 $FT
 done
@@ -78,25 +74,11 @@ métrica de fidelidade.
 
 Para cada um dos 12 checkpoints (4 HALP + 4 proxy + 4 EBP) + o baseline:
 medir **J/imagem, FPS e RAM com o protocolo usual do projeto** (mesmo usado
-na planilha; n≥5 repetições, média±desvio, Pi sem throttling).
+na planilha).
 
 Observação: os checkpoints podados carregam com `YOLO(caminho)` desde que o
 script rode da raiz do repo (precisa de `c2f_splitfree.py` importável).
 
-## Entregáveis de volta
-
-1. `profiles/*.json` (etapa 1)
-2. `results_energia/results.csv` (etapa 2)
-3. Planilha/CSV das medições do Pi (etapa 3), identificando cada checkpoint
-4. A "energia prevista" impressa pelo EBP em cada nível (ou o log)
-
-Com isso fechamos: curvas mAP × J medido por método, e a fidelidade ao
-budget (|medido − previsto| / pedido) do EBP vs proxy analítico.
-
-## (Opcional, +1h no Pi) Decomposição do E0
-
-Medir J/img de (a) só o pré-processamento e (b) só o pós-processamento, no
-protocolo usual. Valida por medição direta o custo fixo E0 que o EBP usa.
 
 ## Referências
 
