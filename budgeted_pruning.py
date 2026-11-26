@@ -216,12 +216,52 @@ def budgeted_prune(det, example, profile, metric, target_amount,
 # Main
 # ---------------------------------------------------------------------------
 
+def build_analytical_profile(det, example):
+    """Tabela de custos estimada por FLOPs (2*k^2*Cin*Cout*H*W), capturando os
+    shapes de saida com um forward. Unidades arbitrarias (so proporcoes
+    importam para a alocacao e para a traducao relativa do budget)."""
+    shapes = {}
+    hooks = []
+    convs = {n: m for n, m in det.named_modules() if isinstance(m, nn.Conv2d)}
+    for n, m in convs.items():
+        def _capture(mod, i, o, n=n):
+            if isinstance(o, torch.Tensor):
+                shapes.setdefault(n, list(o.shape[-2:]))
+            return None   # hook NAO pode retornar valor (substituiria a saida)
+        hooks.append(m.register_forward_hook(_capture))
+    with torch.no_grad():
+        det(example)
+    for h in hooks:
+        h.remove()
+    entries, total = {}, 0.0
+    for n, m in convs.items():
+        h, w = shapes.get(n, (1, 1))
+        flops = 2 * m.kernel_size[0] * m.kernel_size[1] * \
+            (m.in_channels // m.groups) * m.out_channels * h * w
+        gf = flops / 1e9
+        entries[n] = {"joules": gf, "ms_mean": gf,
+                      "in_ch": m.in_channels, "out_ch": m.out_channels,
+                      "kernel": list(m.kernel_size), "groups": m.groups,
+                      "out_hw": [h, w]}
+        total += gf
+    return {"meta": {"source": "analytical_flops"},
+            "E_comp_joules": total, "sum_convs_ms": total,
+            "total_forward_ms": total, "convs": entries}
+
+
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--model", required=True)
-    p.add_argument("--profile", required=True,
-                   help="JSON do profile_layers.py (medido no dispositivo-alvo)")
+    p.add_argument("--profile",
+                   help="JSON do profile_layers.py (obrigatorio com --cost-source measured)")
+    p.add_argument("--cost-source", choices=["measured", "analytical"],
+                   default="measured",
+                   help="measured: tabela de energia MEDIDA no dispositivo (proposta/HALP). "
+                        "analytical: custo estimado por FLOPs, sem nenhuma medicao na "
+                        "decisao — representa a classe de metodos com energia modelada "
+                        "(Yang'17/ECSSG); nao conhece E0, entao traduz o budget sobre os "
+                        "FLOPs do modelo.")
     m = p.add_mutually_exclusive_group(required=True)
     m.add_argument("--target-energy-reduction", type=float,
                    help="[EBP] fracao da energia TOTAL/img a reduzir (ex.: 0.2)")
@@ -251,7 +291,12 @@ def main():
     use_cuda = torch.cuda.is_available() and args.device != "cpu"
     device = torch.device(f"cuda:{args.device}" if use_cuda else "cpu")
     device_arg = args.device if use_cuda else "cpu"
-    profile = json.loads(Path(args.profile).read_text())
+    if args.cost_source == "measured":
+        if not args.profile:
+            raise SystemExit("--profile e obrigatorio com --cost-source measured")
+        profile = json.loads(Path(args.profile).read_text())
+    else:
+        profile = None  # construido apos carregar o modelo (precisa dos shapes)
     label = args.label or Path(args.model).stem
 
     from ultralytics import YOLO
@@ -266,12 +311,20 @@ def main():
     diff = check_equivalence(ref, new, atol=1e-3)
     print(f"[conversao] {n_conv} blocos split-free (diff {diff:.1e})")
 
+    if profile is None:
+        profile = build_analytical_profile(det, example)
+        print(f"[analitico] custos estimados por FLOPs "
+              f"({len(profile['convs'])} convs, nenhuma medicao usada na decisao)")
+
     E_comp = profile["E_comp_joules"]
     sum_convs_J = sum(e["joules"] for e in profile["convs"].values())
 
     if args.target_energy_reduction is not None:
         X = args.target_energy_reduction
-        if args.e0 is not None:
+        if args.cost_source == "analytical":
+            # a classe analitica assume E_total ∝ custo do modelo: sem E0.
+            E0 = 0.0
+        elif args.e0 is not None:
             E0 = args.e0
         elif args.total_joules is not None:
             E0 = max(args.total_joules - E_comp, 0.0)
@@ -289,7 +342,8 @@ def main():
                 f"{100*E0/E_total:.0f}% do total). Opcoes: alvo menor, modelo "
                 "maior, ou poda+INT8.")
         target, metric = delta_total, "energy"
-        cond = f"EBP_-{int(round(X*100))}pct_energia"
+        cond = (f"EBP_-{int(round(X*100))}pct_energia" if args.cost_source == "measured"
+                else f"proxyAnalitico_-{int(round(X*100))}pct")
     else:
         F = args.latency_budget
         sum_convs_ms = profile["sum_convs_ms"]
@@ -308,9 +362,14 @@ def main():
           f"{macs/1e9:.2f}G ({100*(1-macs/base_macs):.1f}%)")
     if metric == "energy":
         pred = E_comp - saved + E0
-        print(f"[previsao] energia pos-poda ≈ {pred:.3f} J/img "
-              f"(validar medindo no Pi — métrica de fidelidade: "
-              f"|medido - {pred:.3f}| / pedido)")
+        if args.cost_source == "analytical":
+            print(f"[previsao] custo estimado pos-poda ≈ {pred:.3f} (unidades "
+                  f"proporcionais a FLOPs — a classe analitica nao preve joules; "
+                  f"a energia real sai da medicao no Pi)")
+        else:
+            print(f"[previsao] energia pos-poda ≈ {pred:.3f} J/img "
+                  f"(validar medindo no Pi — métrica de fidelidade: "
+                  f"|medido - {pred:.3f}| / pedido)")
 
     if args.sanity_only:
         print("[sanity-only] OK.")
