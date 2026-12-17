@@ -1,0 +1,2424 @@
+{
+ "meta": {
+  "model": "../energy_profile/models/yolov10m_oxford_v2.pt",
+  "imgsz": 640,
+  "input_hw": [
+   384,
+   640
+  ],
+  "runs": 30,
+  "warmup": 5,
+  "power_w": 5.5977,
+  "threads": 3,
+  "torch": "2.11.0+cpu",
+  "platform": "Linux-6.12.75+rpt-rpi-v8-aarch64-with-glibc2.41",
+  "machine": "aarch64"
+ },
+ "total_forward_ms": 2994.64,
+ "total_forward_ms_std": 31.39,
+ "sum_convs_ms": 2488.18,
+ "conv_coverage": 0.8309,
+ "E_comp_joules": 16.7631,
+ "convs": {
+  "model.0.conv": {
+   "ms_mean": 86.4781,
+   "ms_std": 0.95,
+   "joules": 0.484079,
+   "in_ch": 3,
+   "out_ch": 48,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    192,
+    320
+   ]
+  },
+  "model.1.conv": {
+   "ms_mean": 88.0649,
+   "ms_std": 1.686,
+   "joules": 0.492961,
+   "in_ch": 48,
+   "out_ch": 96,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    96,
+    160
+   ]
+  },
+  "model.2.cv0.conv": {
+   "ms_mean": 28.7159,
+   "ms_std": 0.2955,
+   "joules": 0.160743,
+   "in_ch": 96,
+   "out_ch": 48,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    96,
+    160
+   ]
+  },
+  "model.2.cv1.conv": {
+   "ms_mean": 28.9794,
+   "ms_std": 0.3642,
+   "joules": 0.162218,
+   "in_ch": 96,
+   "out_ch": 48,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    96,
+    160
+   ]
+  },
+  "model.2.cv2.conv": {
+   "ms_mean": 68.3654,
+   "ms_std": 1.3562,
+   "joules": 0.382689,
+   "in_ch": 192,
+   "out_ch": 96,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    96,
+    160
+   ]
+  },
+  "model.2.m.0.cv1.conv": {
+   "ms_mean": 40.0071,
+   "ms_std": 0.7127,
+   "joules": 0.223948,
+   "in_ch": 48,
+   "out_ch": 48,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    96,
+    160
+   ]
+  },
+  "model.2.m.0.cv2.conv": {
+   "ms_mean": 38.3021,
+   "ms_std": 0.2663,
+   "joules": 0.214404,
+   "in_ch": 48,
+   "out_ch": 48,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    96,
+    160
+   ]
+  },
+  "model.2.m.1.cv1.conv": {
+   "ms_mean": 38.9801,
+   "ms_std": 2.4853,
+   "joules": 0.218199,
+   "in_ch": 48,
+   "out_ch": 48,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    96,
+    160
+   ]
+  },
+  "model.2.m.1.cv2.conv": {
+   "ms_mean": 38.1283,
+   "ms_std": 0.2396,
+   "joules": 0.213431,
+   "in_ch": 48,
+   "out_ch": 48,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    96,
+    160
+   ]
+  },
+  "model.3.conv": {
+   "ms_mean": 65.559,
+   "ms_std": 3.1411,
+   "joules": 0.36698,
+   "in_ch": 96,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.4.cv0.conv": {
+   "ms_mean": 14.3772,
+   "ms_std": 1.0786,
+   "joules": 0.080479,
+   "in_ch": 192,
+   "out_ch": 96,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.4.cv1.conv": {
+   "ms_mean": 13.7749,
+   "ms_std": 0.7427,
+   "joules": 0.077108,
+   "in_ch": 192,
+   "out_ch": 96,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.4.cv2.conv": {
+   "ms_mean": 56.6533,
+   "ms_std": 0.8286,
+   "joules": 0.317128,
+   "in_ch": 576,
+   "out_ch": 192,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.4.m.0.cv1.conv": {
+   "ms_mean": 29.2678,
+   "ms_std": 1.5944,
+   "joules": 0.163832,
+   "in_ch": 96,
+   "out_ch": 96,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.4.m.0.cv2.conv": {
+   "ms_mean": 28.3086,
+   "ms_std": 1.3424,
+   "joules": 0.158463,
+   "in_ch": 96,
+   "out_ch": 96,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.4.m.1.cv1.conv": {
+   "ms_mean": 28.456,
+   "ms_std": 3.3002,
+   "joules": 0.159288,
+   "in_ch": 96,
+   "out_ch": 96,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.4.m.1.cv2.conv": {
+   "ms_mean": 28.0815,
+   "ms_std": 2.4654,
+   "joules": 0.157192,
+   "in_ch": 96,
+   "out_ch": 96,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.4.m.2.cv1.conv": {
+   "ms_mean": 28.1988,
+   "ms_std": 4.0342,
+   "joules": 0.157849,
+   "in_ch": 96,
+   "out_ch": 96,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.4.m.2.cv2.conv": {
+   "ms_mean": 27.4099,
+   "ms_std": 0.5338,
+   "joules": 0.153432,
+   "in_ch": 96,
+   "out_ch": 96,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.4.m.3.cv1.conv": {
+   "ms_mean": 27.3962,
+   "ms_std": 0.7776,
+   "joules": 0.153356,
+   "in_ch": 96,
+   "out_ch": 96,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.4.m.3.cv2.conv": {
+   "ms_mean": 27.6925,
+   "ms_std": 2.0518,
+   "joules": 0.155014,
+   "in_ch": 96,
+   "out_ch": 96,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.5.cv1.conv": {
+   "ms_mean": 60.9633,
+   "ms_std": 2.7527,
+   "joules": 0.341254,
+   "in_ch": 192,
+   "out_ch": 384,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.5.cv2.conv": {
+   "ms_mean": 15.2968,
+   "ms_std": 1.4603,
+   "joules": 0.085627,
+   "in_ch": 384,
+   "out_ch": 384,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 384,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.6.cv0.conv": {
+   "ms_mean": 10.5014,
+   "ms_std": 1.4301,
+   "joules": 0.058784,
+   "in_ch": 384,
+   "out_ch": 192,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.6.cv1.conv": {
+   "ms_mean": 9.0757,
+   "ms_std": 0.2048,
+   "joules": 0.050803,
+   "in_ch": 384,
+   "out_ch": 192,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.6.cv2.conv": {
+   "ms_mean": 45.7301,
+   "ms_std": 5.8603,
+   "joules": 0.255983,
+   "in_ch": 1152,
+   "out_ch": 384,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.6.m.0.cv1.conv": {
+   "ms_mean": 22.9613,
+   "ms_std": 0.4182,
+   "joules": 0.12853,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.6.m.0.cv2.conv": {
+   "ms_mean": 24.8881,
+   "ms_std": 2.8986,
+   "joules": 0.139316,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.6.m.1.cv1.conv": {
+   "ms_mean": 23.0478,
+   "ms_std": 0.7971,
+   "joules": 0.129015,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.6.m.1.cv2.conv": {
+   "ms_mean": 24.8094,
+   "ms_std": 1.1379,
+   "joules": 0.138876,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.6.m.2.cv1.conv": {
+   "ms_mean": 23.2059,
+   "ms_std": 0.4371,
+   "joules": 0.1299,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.6.m.2.cv2.conv": {
+   "ms_mean": 23.9698,
+   "ms_std": 0.2358,
+   "joules": 0.134176,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.6.m.3.cv1.conv": {
+   "ms_mean": 23.0604,
+   "ms_std": 0.2772,
+   "joules": 0.129085,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.6.m.3.cv2.conv": {
+   "ms_mean": 23.8117,
+   "ms_std": 0.3379,
+   "joules": 0.133291,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.7.cv1.conv": {
+   "ms_mean": 25.2907,
+   "ms_std": 1.7332,
+   "joules": 0.14157,
+   "in_ch": 384,
+   "out_ch": 576,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.7.cv2.conv": {
+   "ms_mean": 5.5307,
+   "ms_std": 0.1749,
+   "joules": 0.030959,
+   "in_ch": 576,
+   "out_ch": 576,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 576,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.8.cv0.conv": {
+   "ms_mean": 5.6023,
+   "ms_std": 0.2255,
+   "joules": 0.03136,
+   "in_ch": 576,
+   "out_ch": 288,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.8.cv1.conv": {
+   "ms_mean": 5.2188,
+   "ms_std": 0.1287,
+   "joules": 0.029213,
+   "in_ch": 576,
+   "out_ch": 288,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.8.cv2.conv": {
+   "ms_mean": 17.5645,
+   "ms_std": 2.2296,
+   "joules": 0.098321,
+   "in_ch": 1152,
+   "out_ch": 576,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.8.m.0.cv1.0.conv": {
+   "ms_mean": 2.0116,
+   "ms_std": 0.1127,
+   "joules": 0.01126,
+   "in_ch": 288,
+   "out_ch": 288,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 288,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.8.m.0.cv1.1.conv": {
+   "ms_mean": 6.5473,
+   "ms_std": 0.7597,
+   "joules": 0.03665,
+   "in_ch": 288,
+   "out_ch": 576,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.8.m.0.cv1.2.conv": {
+   "ms_mean": 3.5828,
+   "ms_std": 0.5204,
+   "joules": 0.020055,
+   "in_ch": 576,
+   "out_ch": 576,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 576,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.8.m.0.cv1.3.conv": {
+   "ms_mean": 5.6873,
+   "ms_std": 1.9767,
+   "joules": 0.031836,
+   "in_ch": 576,
+   "out_ch": 288,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.8.m.0.cv1.4.conv": {
+   "ms_mean": 2.0275,
+   "ms_std": 0.1131,
+   "joules": 0.011349,
+   "in_ch": 288,
+   "out_ch": 288,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 288,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.8.m.1.cv1.0.conv": {
+   "ms_mean": 2.005,
+   "ms_std": 0.097,
+   "joules": 0.011223,
+   "in_ch": 288,
+   "out_ch": 288,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 288,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.8.m.1.cv1.1.conv": {
+   "ms_mean": 5.2111,
+   "ms_std": 0.1056,
+   "joules": 0.02917,
+   "in_ch": 288,
+   "out_ch": 576,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.8.m.1.cv1.2.conv": {
+   "ms_mean": 3.6088,
+   "ms_std": 0.95,
+   "joules": 0.020201,
+   "in_ch": 576,
+   "out_ch": 576,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 576,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.8.m.1.cv1.3.conv": {
+   "ms_mean": 5.5969,
+   "ms_std": 0.9304,
+   "joules": 0.03133,
+   "in_ch": 576,
+   "out_ch": 288,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.8.m.1.cv1.4.conv": {
+   "ms_mean": 2.0413,
+   "ms_std": 0.6679,
+   "joules": 0.011427,
+   "in_ch": 288,
+   "out_ch": 288,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 288,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.9.cv1.conv": {
+   "ms_mean": 5.5212,
+   "ms_std": 0.9556,
+   "joules": 0.030906,
+   "in_ch": 576,
+   "out_ch": 288,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.9.cv2.conv": {
+   "ms_mean": 16.5405,
+   "ms_std": 0.6556,
+   "joules": 0.092589,
+   "in_ch": 1152,
+   "out_ch": 576,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.10.cv1.conv": {
+   "ms_mean": 9.0775,
+   "ms_std": 0.1759,
+   "joules": 0.050813,
+   "in_ch": 576,
+   "out_ch": 576,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.10.cv2.conv": {
+   "ms_mean": 9.3629,
+   "ms_std": 0.5301,
+   "joules": 0.052411,
+   "in_ch": 576,
+   "out_ch": 576,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.10.attn.qkv.conv": {
+   "ms_mean": 5.2624,
+   "ms_std": 0.0848,
+   "joules": 0.029457,
+   "in_ch": 288,
+   "out_ch": 576,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.10.attn.proj.conv": {
+   "ms_mean": 3.1187,
+   "ms_std": 0.1149,
+   "joules": 0.017458,
+   "in_ch": 288,
+   "out_ch": 288,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.10.attn.pe.conv": {
+   "ms_mean": 1.9976,
+   "ms_std": 0.0872,
+   "joules": 0.011182,
+   "in_ch": 288,
+   "out_ch": 288,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 288,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.10.ffn.0.conv": {
+   "ms_mean": 5.2357,
+   "ms_std": 0.0802,
+   "joules": 0.029308,
+   "in_ch": 288,
+   "out_ch": 576,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.10.ffn.1.conv": {
+   "ms_mean": 5.2235,
+   "ms_std": 0.0579,
+   "joules": 0.029239,
+   "in_ch": 576,
+   "out_ch": 288,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.13.cv0.conv": {
+   "ms_mean": 21.1166,
+   "ms_std": 0.743,
+   "joules": 0.118204,
+   "in_ch": 960,
+   "out_ch": 192,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.13.cv1.conv": {
+   "ms_mean": 20.7424,
+   "ms_std": 1.8637,
+   "joules": 0.11611,
+   "in_ch": 960,
+   "out_ch": 192,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.13.cv2.conv": {
+   "ms_mean": 33.7999,
+   "ms_std": 2.025,
+   "joules": 0.189202,
+   "in_ch": 768,
+   "out_ch": 384,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.13.m.0.cv1.conv": {
+   "ms_mean": 25.3687,
+   "ms_std": 2.248,
+   "joules": 0.142006,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.13.m.0.cv2.conv": {
+   "ms_mean": 25.9466,
+   "ms_std": 5.025,
+   "joules": 0.145241,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.13.m.1.cv1.conv": {
+   "ms_mean": 25.1443,
+   "ms_std": 5.4204,
+   "joules": 0.140751,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.13.m.1.cv2.conv": {
+   "ms_mean": 25.4184,
+   "ms_std": 2.7512,
+   "joules": 0.142285,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.16.cv0.conv": {
+   "ms_mean": 33.9224,
+   "ms_std": 1.9957,
+   "joules": 0.189887,
+   "in_ch": 576,
+   "out_ch": 96,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.16.cv1.conv": {
+   "ms_mean": 30.3477,
+   "ms_std": 1.6116,
+   "joules": 0.169877,
+   "in_ch": 576,
+   "out_ch": 96,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.16.cv2.conv": {
+   "ms_mean": 42.8971,
+   "ms_std": 1.8352,
+   "joules": 0.240125,
+   "in_ch": 384,
+   "out_ch": 192,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.16.m.0.cv1.conv": {
+   "ms_mean": 28.9089,
+   "ms_std": 1.3478,
+   "joules": 0.161824,
+   "in_ch": 96,
+   "out_ch": 96,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.16.m.0.cv2.conv": {
+   "ms_mean": 27.6576,
+   "ms_std": 0.7627,
+   "joules": 0.154819,
+   "in_ch": 96,
+   "out_ch": 96,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.16.m.1.cv1.conv": {
+   "ms_mean": 27.5823,
+   "ms_std": 0.5359,
+   "joules": 0.154397,
+   "in_ch": 96,
+   "out_ch": 96,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.16.m.1.cv2.conv": {
+   "ms_mean": 27.2618,
+   "ms_std": 0.4853,
+   "joules": 0.152603,
+   "in_ch": 96,
+   "out_ch": 96,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.17.conv": {
+   "ms_mean": 33.4131,
+   "ms_std": 4.6641,
+   "joules": 0.187037,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.19.cv0.conv": {
+   "ms_mean": 13.705,
+   "ms_std": 0.868,
+   "joules": 0.076716,
+   "in_ch": 576,
+   "out_ch": 192,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.19.cv1.conv": {
+   "ms_mean": 12.4445,
+   "ms_std": 0.4889,
+   "joules": 0.069661,
+   "in_ch": 576,
+   "out_ch": 192,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.19.cv2.conv": {
+   "ms_mean": 32.0722,
+   "ms_std": 3.5253,
+   "joules": 0.179531,
+   "in_ch": 768,
+   "out_ch": 384,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.19.m.0.cv1.0.conv": {
+   "ms_mean": 5.0808,
+   "ms_std": 0.6317,
+   "joules": 0.028441,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 192,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.19.m.0.cv1.1.conv": {
+   "ms_mean": 13.719,
+   "ms_std": 1.9719,
+   "joules": 0.076795,
+   "in_ch": 192,
+   "out_ch": 384,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.19.m.0.cv1.2.conv": {
+   "ms_mean": 9.9341,
+   "ms_std": 0.6528,
+   "joules": 0.055608,
+   "in_ch": 384,
+   "out_ch": 384,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 384,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.19.m.0.cv1.3.conv": {
+   "ms_mean": 9.3964,
+   "ms_std": 0.5527,
+   "joules": 0.052598,
+   "in_ch": 384,
+   "out_ch": 192,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.19.m.0.cv1.4.conv": {
+   "ms_mean": 4.3362,
+   "ms_std": 0.1007,
+   "joules": 0.024273,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 192,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.19.m.1.cv1.0.conv": {
+   "ms_mean": 4.2405,
+   "ms_std": 0.1298,
+   "joules": 0.023737,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 192,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.19.m.1.cv1.1.conv": {
+   "ms_mean": 10.6499,
+   "ms_std": 0.2031,
+   "joules": 0.059615,
+   "in_ch": 192,
+   "out_ch": 384,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.19.m.1.cv1.2.conv": {
+   "ms_mean": 9.1986,
+   "ms_std": 0.3968,
+   "joules": 0.051491,
+   "in_ch": 384,
+   "out_ch": 384,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 384,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.19.m.1.cv1.3.conv": {
+   "ms_mean": 9.2275,
+   "ms_std": 0.7438,
+   "joules": 0.051653,
+   "in_ch": 384,
+   "out_ch": 192,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.19.m.1.cv1.4.conv": {
+   "ms_mean": 4.3869,
+   "ms_std": 0.1356,
+   "joules": 0.024556,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 192,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.20.cv1.conv": {
+   "ms_mean": 16.7749,
+   "ms_std": 0.443,
+   "joules": 0.093901,
+   "in_ch": 384,
+   "out_ch": 384,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.20.cv2.conv": {
+   "ms_mean": 4.4348,
+   "ms_std": 0.1228,
+   "joules": 0.024825,
+   "in_ch": 384,
+   "out_ch": 384,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 384,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.22.cv0.conv": {
+   "ms_mean": 7.8136,
+   "ms_std": 0.094,
+   "joules": 0.043738,
+   "in_ch": 960,
+   "out_ch": 288,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.22.cv1.conv": {
+   "ms_mean": 7.5891,
+   "ms_std": 0.2256,
+   "joules": 0.042482,
+   "in_ch": 960,
+   "out_ch": 288,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.22.cv2.conv": {
+   "ms_mean": 15.9167,
+   "ms_std": 0.783,
+   "joules": 0.089097,
+   "in_ch": 1152,
+   "out_ch": 576,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.22.m.0.cv1.0.conv": {
+   "ms_mean": 2.16,
+   "ms_std": 0.5002,
+   "joules": 0.012091,
+   "in_ch": 288,
+   "out_ch": 288,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 288,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.22.m.0.cv1.1.conv": {
+   "ms_mean": 5.8831,
+   "ms_std": 0.5429,
+   "joules": 0.032932,
+   "in_ch": 288,
+   "out_ch": 576,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.22.m.0.cv1.2.conv": {
+   "ms_mean": 3.5015,
+   "ms_std": 0.175,
+   "joules": 0.0196,
+   "in_ch": 576,
+   "out_ch": 576,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 576,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.22.m.0.cv1.3.conv": {
+   "ms_mean": 5.2091,
+   "ms_std": 0.0635,
+   "joules": 0.029159,
+   "in_ch": 576,
+   "out_ch": 288,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.22.m.0.cv1.4.conv": {
+   "ms_mean": 1.933,
+   "ms_std": 0.049,
+   "joules": 0.010821,
+   "in_ch": 288,
+   "out_ch": 288,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 288,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.22.m.1.cv1.0.conv": {
+   "ms_mean": 1.9731,
+   "ms_std": 0.0758,
+   "joules": 0.011045,
+   "in_ch": 288,
+   "out_ch": 288,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 288,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.22.m.1.cv1.1.conv": {
+   "ms_mean": 5.1924,
+   "ms_std": 0.1027,
+   "joules": 0.029065,
+   "in_ch": 288,
+   "out_ch": 576,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.22.m.1.cv1.2.conv": {
+   "ms_mean": 3.4267,
+   "ms_std": 0.0857,
+   "joules": 0.019181,
+   "in_ch": 576,
+   "out_ch": 576,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 576,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.22.m.1.cv1.3.conv": {
+   "ms_mean": 5.2393,
+   "ms_std": 0.0997,
+   "joules": 0.029328,
+   "in_ch": 576,
+   "out_ch": 288,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.22.m.1.cv1.4.conv": {
+   "ms_mean": 1.9764,
+   "ms_std": 0.0894,
+   "joules": 0.011063,
+   "in_ch": 288,
+   "out_ch": 288,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 288,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.23.cv2.0.0.conv": {
+   "ms_mean": 34.5768,
+   "ms_std": 1.3206,
+   "joules": 0.19355,
+   "in_ch": 192,
+   "out_ch": 64,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.23.cv2.0.1.conv": {
+   "ms_mean": 13.8503,
+   "ms_std": 1.58,
+   "joules": 0.07753,
+   "in_ch": 64,
+   "out_ch": 64,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.23.cv2.0.2": {
+   "ms_mean": 6.1625,
+   "ms_std": 0.3189,
+   "joules": 0.034496,
+   "in_ch": 64,
+   "out_ch": 64,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.23.cv2.1.0.conv": {
+   "ms_mean": 18.244,
+   "ms_std": 2.2213,
+   "joules": 0.102124,
+   "in_ch": 384,
+   "out_ch": 64,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.23.cv2.1.1.conv": {
+   "ms_mean": 3.8989,
+   "ms_std": 0.482,
+   "joules": 0.021825,
+   "in_ch": 64,
+   "out_ch": 64,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.23.cv2.1.2": {
+   "ms_mean": 2.2897,
+   "ms_std": 1.1645,
+   "joules": 0.012817,
+   "in_ch": 64,
+   "out_ch": 64,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.23.cv2.2.0.conv": {
+   "ms_mean": 8.5805,
+   "ms_std": 0.8873,
+   "joules": 0.048031,
+   "in_ch": 576,
+   "out_ch": 64,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.23.cv2.2.1.conv": {
+   "ms_mean": 1.5435,
+   "ms_std": 0.0788,
+   "joules": 0.00864,
+   "in_ch": 64,
+   "out_ch": 64,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.23.cv2.2.2": {
+   "ms_mean": 0.453,
+   "ms_std": 0.0275,
+   "joules": 0.002536,
+   "in_ch": 64,
+   "out_ch": 64,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.23.cv3.0.0.0.conv": {
+   "ms_mean": 25.831,
+   "ms_std": 1.3565,
+   "joules": 0.144594,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 192,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.23.cv3.0.0.1.conv": {
+   "ms_mean": 31.6972,
+   "ms_std": 0.6719,
+   "joules": 0.177431,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.23.cv3.0.1.0.conv": {
+   "ms_mean": 22.8181,
+   "ms_std": 0.3702,
+   "joules": 0.127729,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 192,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.23.cv3.0.1.1.conv": {
+   "ms_mean": 32.8434,
+   "ms_std": 3.6172,
+   "joules": 0.183848,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.23.cv3.0.2": {
+   "ms_mean": 4.0645,
+   "ms_std": 0.0562,
+   "joules": 0.022752,
+   "in_ch": 192,
+   "out_ch": 1,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.23.cv3.1.0.0.conv": {
+   "ms_mean": 9.3598,
+   "ms_std": 0.4176,
+   "joules": 0.052394,
+   "in_ch": 384,
+   "out_ch": 384,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 384,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.23.cv3.1.0.1.conv": {
+   "ms_mean": 9.782,
+   "ms_std": 1.022,
+   "joules": 0.054756,
+   "in_ch": 384,
+   "out_ch": 192,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.23.cv3.1.1.0.conv": {
+   "ms_mean": 4.5318,
+   "ms_std": 0.2489,
+   "joules": 0.025368,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 192,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.23.cv3.1.1.1.conv": {
+   "ms_mean": 5.8117,
+   "ms_std": 0.3541,
+   "joules": 0.032532,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.23.cv3.1.2": {
+   "ms_mean": 2.1902,
+   "ms_std": 0.5528,
+   "joules": 0.01226,
+   "in_ch": 192,
+   "out_ch": 1,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.23.cv3.2.0.0.conv": {
+   "ms_mean": 3.4419,
+   "ms_std": 0.4203,
+   "joules": 0.019267,
+   "in_ch": 576,
+   "out_ch": 576,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 576,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.23.cv3.2.0.1.conv": {
+   "ms_mean": 4.6031,
+   "ms_std": 0.537,
+   "joules": 0.025767,
+   "in_ch": 576,
+   "out_ch": 192,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.23.cv3.2.1.0.conv": {
+   "ms_mean": 1.6973,
+   "ms_std": 0.2111,
+   "joules": 0.009501,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 192,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.23.cv3.2.1.1.conv": {
+   "ms_mean": 2.51,
+   "ms_std": 0.4036,
+   "joules": 0.01405,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.23.cv3.2.2": {
+   "ms_mean": 1.2234,
+   "ms_std": 0.2279,
+   "joules": 0.006849,
+   "in_ch": 192,
+   "out_ch": 1,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.23.dfl.conv": {
+   "ms_mean": 2.9988,
+   "ms_std": 0.0902,
+   "joules": 0.016787,
+   "in_ch": 16,
+   "out_ch": 1,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    4,
+    5040
+   ]
+  },
+  "model.23.one2one_cv2.0.0.conv": {
+   "ms_mean": 36.9238,
+   "ms_std": 2.0305,
+   "joules": 0.206689,
+   "in_ch": 192,
+   "out_ch": 64,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.23.one2one_cv2.0.1.conv": {
+   "ms_mean": 13.812,
+   "ms_std": 1.1194,
+   "joules": 0.077315,
+   "in_ch": 64,
+   "out_ch": 64,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.23.one2one_cv2.0.2": {
+   "ms_mean": 6.3396,
+   "ms_std": 0.6515,
+   "joules": 0.035487,
+   "in_ch": 64,
+   "out_ch": 64,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.23.one2one_cv2.1.0.conv": {
+   "ms_mean": 18.5856,
+   "ms_std": 2.6475,
+   "joules": 0.104036,
+   "in_ch": 384,
+   "out_ch": 64,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.23.one2one_cv2.1.1.conv": {
+   "ms_mean": 4.0121,
+   "ms_std": 0.468,
+   "joules": 0.022459,
+   "in_ch": 64,
+   "out_ch": 64,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.23.one2one_cv2.1.2": {
+   "ms_mean": 2.104,
+   "ms_std": 0.242,
+   "joules": 0.011778,
+   "in_ch": 64,
+   "out_ch": 64,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.23.one2one_cv2.2.0.conv": {
+   "ms_mean": 8.5227,
+   "ms_std": 0.7825,
+   "joules": 0.047707,
+   "in_ch": 576,
+   "out_ch": 64,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.23.one2one_cv2.2.1.conv": {
+   "ms_mean": 1.5894,
+   "ms_std": 0.2422,
+   "joules": 0.008897,
+   "in_ch": 64,
+   "out_ch": 64,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.23.one2one_cv2.2.2": {
+   "ms_mean": 0.458,
+   "ms_std": 0.0775,
+   "joules": 0.002564,
+   "in_ch": 64,
+   "out_ch": 64,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.23.one2one_cv3.0.0.0.conv": {
+   "ms_mean": 25.7618,
+   "ms_std": 1.6985,
+   "joules": 0.144207,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 192,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.23.one2one_cv3.0.0.1.conv": {
+   "ms_mean": 32.4162,
+   "ms_std": 1.2992,
+   "joules": 0.181456,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.23.one2one_cv3.0.1.0.conv": {
+   "ms_mean": 22.7305,
+   "ms_std": 0.1536,
+   "joules": 0.127238,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 192,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.23.one2one_cv3.0.1.1.conv": {
+   "ms_mean": 32.4588,
+   "ms_std": 2.6618,
+   "joules": 0.181695,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.23.one2one_cv3.0.2": {
+   "ms_mean": 4.1125,
+   "ms_std": 0.2862,
+   "joules": 0.023021,
+   "in_ch": 192,
+   "out_ch": 1,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    48,
+    80
+   ]
+  },
+  "model.23.one2one_cv3.1.0.0.conv": {
+   "ms_mean": 9.0387,
+   "ms_std": 0.6509,
+   "joules": 0.050596,
+   "in_ch": 384,
+   "out_ch": 384,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 384,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.23.one2one_cv3.1.0.1.conv": {
+   "ms_mean": 10.1096,
+   "ms_std": 1.4069,
+   "joules": 0.05659,
+   "in_ch": 384,
+   "out_ch": 192,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.23.one2one_cv3.1.1.0.conv": {
+   "ms_mean": 4.4882,
+   "ms_std": 0.1918,
+   "joules": 0.025124,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 192,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.23.one2one_cv3.1.1.1.conv": {
+   "ms_mean": 5.7238,
+   "ms_std": 0.2073,
+   "joules": 0.03204,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.23.one2one_cv3.1.2": {
+   "ms_mean": 2.1932,
+   "ms_std": 0.9241,
+   "joules": 0.012277,
+   "in_ch": 192,
+   "out_ch": 1,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    24,
+    40
+   ]
+  },
+  "model.23.one2one_cv3.2.0.0.conv": {
+   "ms_mean": 3.3932,
+   "ms_std": 0.3703,
+   "joules": 0.018994,
+   "in_ch": 576,
+   "out_ch": 576,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 576,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.23.one2one_cv3.2.0.1.conv": {
+   "ms_mean": 4.5621,
+   "ms_std": 0.348,
+   "joules": 0.025538,
+   "in_ch": 576,
+   "out_ch": 192,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.23.one2one_cv3.2.1.0.conv": {
+   "ms_mean": 1.8019,
+   "ms_std": 0.7922,
+   "joules": 0.010086,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    3,
+    3
+   ],
+   "groups": 192,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.23.one2one_cv3.2.1.1.conv": {
+   "ms_mean": 2.4564,
+   "ms_std": 0.6523,
+   "joules": 0.01375,
+   "in_ch": 192,
+   "out_ch": 192,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  },
+  "model.23.one2one_cv3.2.2": {
+   "ms_mean": 1.2546,
+   "ms_std": 0.4843,
+   "joules": 0.007023,
+   "in_ch": 192,
+   "out_ch": 1,
+   "kernel": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "out_hw": [
+    12,
+    20
+   ]
+  }
+ }
+}
